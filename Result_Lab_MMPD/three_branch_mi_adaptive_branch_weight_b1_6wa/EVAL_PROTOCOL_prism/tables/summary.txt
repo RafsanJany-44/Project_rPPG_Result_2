@@ -1,0 +1,63 @@
+================================================================================
+EVALUATION CONFIGURATION
+================================================================================
+
+Protocol:      PRISM Protocol  (key='prism')
+Checkpoint:    /home/rafsan/Downloads/FIX-1_Ceckpoitns/last_model_ABW.pt
+Manifest:      /media/data/rPPG/Code/GitHub/Project_rPPG_2.0/Dataset/3_ROI/MMPD_RAW/manifest_split.csv
+Window:        10.0s
+Stride:        10.0s
+Aggregation:   window
+FFT nfft:      16384  (None = signal length)
+Bandpass:      0.75-2.5 Hz, order 2
+Note:          protocol-only evaluation (no dual-band harmonic check)
+HR range:      45.0-150.0 BPM (GT max 150.0)
+Hann taper:    False
+G_SNR thresh:  1.7
+
+================================================================================
+SPLIT-WISE SUMMARY
+================================================================================
+
+Split: train
+  N=1040
+  Model: HR MAE=15.938 BPM | Pearson=0.098
+  CHROM: HR MAE=15.449 BPM | Pearson=-0.077
+
+Split: val
+  N=280
+  Model: HR MAE=17.163 BPM | Pearson=0.068
+  CHROM: HR MAE=18.352 BPM | Pearson=-0.078
+
+================================================================================
+EXTENDED METRICS (MAE / RMSE / SD / Acc@5BPM)
+================================================================================
+
+Split: train
+  Model: MAE=15.938  RMSE=20.163  SD=12.351  Acc@5=18.5%
+  CHROM: MAE=15.449  RMSE=19.952  SD=12.626  Acc@5=21.5%
+
+Split: val
+  Model: MAE=17.163  RMSE=20.365  SD=10.961  Acc@5=14.3%
+  CHROM: MAE=18.352  RMSE=22.409  SD=12.859  Acc@5=14.3%
+
+================================================================================
+DATASET + SPLIT SUMMARY
+================================================================================
+
+Dataset=MMPD | Split=train | N=520
+  Model: HR MAE=15.938 | Pearson=0.098
+  CHROM: HR MAE=15.449 | Pearson=-0.077
+
+Dataset=MMPD | Split=val | N=140
+  Model: HR MAE=17.163 | Pearson=0.068
+  CHROM: HR MAE=18.352 | Pearson=-0.078
+
+Dataset=unknown | Split=train | N=520
+  Model: HR MAE=nan | Pearson=nan
+  CHROM: HR MAE=nan | Pearson=nan
+
+Dataset=unknown | Split=val | N=140
+  Model: HR MAE=nan | Pearson=nan
+  CHROM: HR MAE=nan | Pearson=nan
+
