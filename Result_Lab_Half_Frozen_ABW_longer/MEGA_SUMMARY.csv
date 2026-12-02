@@ -1,0 +1,10 @@
+model,checkpoint,protocol,status,eval_val_model_mae,eval_val_chrom_mae,eval_test_model_mae,eval_test_chrom_mae,params,epochs_run,reach_samples,best_val_hr_mae
+three_branch_mi_adaptive_branch_weight_b1_6wa,best_hr_model.pt,old,no_csv,,,,,170140,83,96,2.492380592755575
+three_branch_mi_adaptive_branch_weight_b1_6wa,best_hr_model.pt,prism,ok,0.8404240618545197,2.0522698482409525,,,170140,83,96,2.492380592755575
+three_branch_mi_adaptive_branch_weight_b1_6wa,best_hr_model.pt,toolbox,ok,0.37684799713374567,0.6642781291645468,,,170140,83,96,2.492380592755575
+three_branch_mi_adaptive_branch_weight_b1_6wa,last_model.pt,old,no_csv,,,,,170140,83,96,2.492380592755575
+three_branch_mi_adaptive_branch_weight_b1_6wa,last_model.pt,prism,ok,0.8400111741242701,2.0522698482409525,,,170140,83,96,2.492380592755575
+three_branch_mi_adaptive_branch_weight_b1_6wa,last_model.pt,toolbox,ok,0.34505564190452387,0.6642781291645468,,,170140,83,96,2.492380592755575
+three_branch_mi_adaptive_branch_weight_b1_6wa,best_loss_model.pt,old,no_csv,,,,,170140,83,96,2.492380592755575
+three_branch_mi_adaptive_branch_weight_b1_6wa,best_loss_model.pt,prism,ok,0.8400083423659757,2.0522698482409525,,,170140,83,96,2.492380592755575
+three_branch_mi_adaptive_branch_weight_b1_6wa,best_loss_model.pt,toolbox,ok,0.34794678088478703,0.6642781291645468,,,170140,83,96,2.492380592755575
