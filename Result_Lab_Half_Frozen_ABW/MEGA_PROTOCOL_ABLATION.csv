@@ -1,0 +1,3 @@
+model,checkpoint,prism,toolbox
+three_branch_mi_adaptive_branch_weight_b1_6wa,best_loss_model.pt,0.8395289175420139,0.34794678088478703
+three_branch_mi_adaptive_branch_weight_b1_6wa,last_model.pt,0.8400111741242701,0.34505564190452387
