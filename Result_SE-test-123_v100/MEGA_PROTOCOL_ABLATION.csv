@@ -1,0 +1,3 @@
+model,checkpoint,prism,toolbox
+b1_6wa_b2_raw_b3_mi__SE,best_loss_model.pt,2.1978473404236376,0.8798760428531595
+b1_6wa_b2_raw_b3_mi__SE,last_model.pt,0.7154491146613357,0.3559948966763034
