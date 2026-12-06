@@ -1,0 +1,41 @@
+[2026-12-05 23:59:40] ==========================================================================
+[2026-12-05 23:59:40] MEGA RUN start | device=cuda | models=1 | protocols=['old', 'prism', 'toolbox'] | epochs<= 30 | root=/media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_SE-test_seed-123
+[2026-12-05 23:59:40] models: ['b1_6wa_b2_raw_b3_mi__SE']
+[2026-12-05 23:59:40] ==========================================================================
+[2026-12-05 23:59:40] --------------------------------------------------------------------------
+[2026-12-05 23:59:40] [1/1] MODEL: b1_6wa_b2_raw_b3_mi__SE
+[2026-12-05 23:59:41]   built 'b1_6wa_b2_raw_b3_mi__SE': params=170010, reach=96 samples (3.20s @30fps)
+[2026-12-06 00:01:34]     epoch   1 | train_loss=0.8164 val_loss=0.7717 val_hr_mae=3.063 lr=3.0e-05
+[2026-12-06 00:17:56]     epoch  10 | train_loss=0.4756 val_loss=0.5223 val_hr_mae=2.403 lr=3.0e-04
+[2026-12-06 00:35:56]     epoch  20 | train_loss=0.4376 val_loss=0.5377 val_hr_mae=2.574 lr=3.0e-04
+[2026-12-06 00:54:18]     epoch  30 | train_loss=0.4799 val_loss=0.6145 val_hr_mae=2.355 lr=3.0e-04
+[2026-12-06 00:54:18]   trained 'b1_6wa_b2_raw_b3_mi__SE': epochs_run=30 best_val_loss=0.4895 best_val_hr_mae=2.181
+[2026-12-06 00:54:18]   checkpoint 'best_hr_model.pt' not found in /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_SE-test_seed-123/b1_6wa_b2_raw_b3_mi__SE — skipping
+[2026-12-06 00:54:18]   evaluating checkpoint 'last_model.pt' -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_SE-test_seed-123/b1_6wa_b2_raw_b3_mi__SE/last_model
+[2026-12-06 00:54:18]   [last_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'old' ...
+[2026-12-06 00:56:11]   WARNING: eval CSV not found at /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_SE-test_seed-123/b1_6wa_b2_raw_b3_mi__SE/last_model/EVAL_PROTOCOL_old/tables/ALL_EVAL_RESULTS.csv
+[2026-12-06 00:56:11]   [last_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'prism' ...
+[2026-12-06 00:56:32]   [last_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'toolbox' ...
+[2026-12-06 00:56:44]   evaluating checkpoint 'best_loss_model.pt' -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_SE-test_seed-123/b1_6wa_b2_raw_b3_mi__SE/best_loss_model
+[2026-12-06 00:56:44]   [best_loss_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'old' ...
+[2026-12-06 00:58:34]   WARNING: eval CSV not found at /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_SE-test_seed-123/b1_6wa_b2_raw_b3_mi__SE/best_loss_model/EVAL_PROTOCOL_old/tables/ALL_EVAL_RESULTS.csv
+[2026-12-06 00:58:34]   [best_loss_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'prism' ...
+[2026-12-06 00:58:54]   [best_loss_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'toolbox' ...
+[2026-12-06 00:59:05]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [last_model.pt | old]: val_model_mae=nan
+[2026-12-06 00:59:05]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [last_model.pt | prism]: val_model_mae=0.582
+[2026-12-06 00:59:05]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [last_model.pt | toolbox]: val_model_mae=0.414
+[2026-12-06 00:59:05]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [best_loss_model.pt | old]: val_model_mae=nan
+[2026-12-06 00:59:05]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [best_loss_model.pt | prism]: val_model_mae=1.465
+[2026-12-06 00:59:05]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [best_loss_model.pt | toolbox]: val_model_mae=0.680
+[2026-12-06 00:59:05] 
+PROTOCOL ABLATION (val model MAE, model x protocol):
+[2026-12-06 00:59:05] 
+protocol                                    prism  toolbox
+model                   checkpoint                        
+b1_6wa_b2_raw_b3_mi__SE best_loss_model.pt  1.465    0.680
+                        last_model.pt       0.582    0.414
+[2026-12-06 00:59:05] ==========================================================================
+[2026-12-06 00:59:05] MEGA RUN complete. Summary -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_SE-test_seed-123/MEGA_SUMMARY.csv
+[2026-12-06 00:59:05] Ablation table   -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_SE-test_seed-123/MEGA_PROTOCOL_ABLATION.csv
+[2026-12-06 00:59:05] ==========================================================================
+[2026-12-06 00:59:05] Generating dashboard...

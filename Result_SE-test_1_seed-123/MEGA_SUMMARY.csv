@@ -1,0 +1,7 @@
+model,checkpoint,protocol,status,eval_val_model_mae,eval_val_chrom_mae,eval_test_model_mae,eval_test_chrom_mae,params,epochs_run,reach_samples,best_val_hr_mae
+b1_6wa_b2_raw_b3_mi__SE,last_model.pt,old,no_csv,,,,,170010,30,96,2.1809189545816365
+b1_6wa_b2_raw_b3_mi__SE,last_model.pt,prism,ok,0.5823806125232993,2.0522698482409525,,,170010,30,96,2.1809189545816365
+b1_6wa_b2_raw_b3_mi__SE,last_model.pt,toolbox,ok,0.4136121453970683,0.6642781291645468,,,170010,30,96,2.1809189545816365
+b1_6wa_b2_raw_b3_mi__SE,best_loss_model.pt,old,no_csv,,,,,170010,30,96,2.1809189545816365
+b1_6wa_b2_raw_b3_mi__SE,best_loss_model.pt,prism,ok,1.465223221578486,2.0522698482409525,,,170010,30,96,2.1809189545816365
+b1_6wa_b2_raw_b3_mi__SE,best_loss_model.pt,toolbox,ok,0.67991686097353,0.6642781291645468,,,170010,30,96,2.1809189545816365
