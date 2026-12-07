@@ -1,0 +1,159 @@
+[2026-12-06 03:47:35] ==========================================================================
+[2026-12-06 03:47:35] MEGA RUN start | device=cuda | models=3 | protocols=['old', 'prism', 'toolbox'] | epochs<= 300 | root=/media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123
+[2026-12-06 03:47:35] models: ['MiUNet', 'b1_6wa_b2_raw_b3_mi__SE', 'three_branch_mi_adaptive_branch_weight_b1_6wa']
+[2026-12-06 03:47:35] ==========================================================================
+[2026-12-06 03:47:35] --------------------------------------------------------------------------
+[2026-12-06 03:47:35] [1/3] MODEL: MiUNet
+[2026-12-06 03:47:36]   built 'MiUNet': params=168401, reach=96 samples (3.20s @30fps)
+[2026-12-06 03:48:20]     epoch   1 | train_loss=0.7929 val_loss=0.8487 val_hr_mae=9.440 lr=3.0e-05
+[2026-12-06 03:54:51]     epoch  10 | train_loss=0.3908 val_loss=0.5318 val_hr_mae=2.456 lr=3.0e-04
+[2026-12-06 04:07:20]     epoch  20 | train_loss=0.4232 val_loss=0.6172 val_hr_mae=2.892 lr=3.0e-04
+[2026-12-06 04:25:02]     epoch  30 | train_loss=0.5411 val_loss=0.7472 val_hr_mae=2.520 lr=3.0e-04
+[2026-12-06 04:42:29]     epoch  40 | train_loss=0.6535 val_loss=0.8886 val_hr_mae=2.527 lr=3.0e-04
+[2026-12-06 04:59:56]     epoch  50 | train_loss=0.6299 val_loss=0.8772 val_hr_mae=2.735 lr=3.0e-04
+[2026-12-06 05:17:24]     epoch  60 | train_loss=0.6060 val_loss=0.8669 val_hr_mae=2.415 lr=3.0e-04
+[2026-12-06 05:34:59]     epoch  70 | train_loss=0.5841 val_loss=0.8785 val_hr_mae=2.486 lr=3.0e-04
+[2026-12-06 05:52:27]     epoch  80 | train_loss=0.5638 val_loss=0.8690 val_hr_mae=2.450 lr=7.5e-05
+[2026-12-06 06:09:56]     epoch  90 | train_loss=0.5585 val_loss=0.8680 val_hr_mae=2.396 lr=1.9e-05
+[2026-12-06 06:20:26]     early stop at epoch 96 (no val-HR improvement for 30, after warmup 50)
+[2026-12-06 06:20:26]   trained 'MiUNet': epochs_run=96 best_val_loss=0.5225 best_val_hr_mae=2.281
+[2026-12-06 06:20:26]   evaluating checkpoint 'best_hr_model.pt' -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/MiUNet/best_hr_model
+[2026-12-06 06:20:26]   [best_hr_model.pt] evaluating 'MiUNet' under 'old' ...
+[2026-12-06 06:22:01]   WARNING: eval CSV not found at /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/MiUNet/best_hr_model/EVAL_PROTOCOL_old/tables/ALL_EVAL_RESULTS.csv
+[2026-12-06 06:22:01]   [best_hr_model.pt] evaluating 'MiUNet' under 'prism' ...
+[2026-12-06 06:22:20]   [best_hr_model.pt] evaluating 'MiUNet' under 'toolbox' ...
+[2026-12-06 06:22:30]   evaluating checkpoint 'last_model.pt' -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/MiUNet/last_model
+[2026-12-06 06:22:30]   [last_model.pt] evaluating 'MiUNet' under 'old' ...
+[2026-12-06 06:24:03]   WARNING: eval CSV not found at /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/MiUNet/last_model/EVAL_PROTOCOL_old/tables/ALL_EVAL_RESULTS.csv
+[2026-12-06 06:24:03]   [last_model.pt] evaluating 'MiUNet' under 'prism' ...
+[2026-12-06 06:24:21]   [last_model.pt] evaluating 'MiUNet' under 'toolbox' ...
+[2026-12-06 06:24:31]   evaluating checkpoint 'best_loss_model.pt' -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/MiUNet/best_loss_model
+[2026-12-06 06:24:31]   [best_loss_model.pt] evaluating 'MiUNet' under 'old' ...
+[2026-12-06 06:26:03]   WARNING: eval CSV not found at /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/MiUNet/best_loss_model/EVAL_PROTOCOL_old/tables/ALL_EVAL_RESULTS.csv
+[2026-12-06 06:26:03]   [best_loss_model.pt] evaluating 'MiUNet' under 'prism' ...
+[2026-12-06 06:26:21]   [best_loss_model.pt] evaluating 'MiUNet' under 'toolbox' ...
+[2026-12-06 06:26:31]   DONE 'MiUNet' [best_hr_model.pt | old]: val_model_mae=nan
+[2026-12-06 06:26:31]   DONE 'MiUNet' [best_hr_model.pt | prism]: val_model_mae=0.669
+[2026-12-06 06:26:31]   DONE 'MiUNet' [best_hr_model.pt | toolbox]: val_model_mae=0.425
+[2026-12-06 06:26:31]   DONE 'MiUNet' [last_model.pt | old]: val_model_mae=nan
+[2026-12-06 06:26:31]   DONE 'MiUNet' [last_model.pt | prism]: val_model_mae=0.660
+[2026-12-06 06:26:31]   DONE 'MiUNet' [last_model.pt | toolbox]: val_model_mae=0.416
+[2026-12-06 06:26:31]   DONE 'MiUNet' [best_loss_model.pt | old]: val_model_mae=nan
+[2026-12-06 06:26:31]   DONE 'MiUNet' [best_loss_model.pt | prism]: val_model_mae=0.722
+[2026-12-06 06:26:31]   DONE 'MiUNet' [best_loss_model.pt | toolbox]: val_model_mae=0.362
+[2026-12-06 06:26:31] 
+PROTOCOL ABLATION (val model MAE, model x protocol):
+[2026-12-06 06:26:31] 
+protocol                   prism  toolbox
+model  checkpoint                        
+MiUNet best_hr_model.pt    0.669    0.425
+       best_loss_model.pt  0.722    0.362
+       last_model.pt       0.660    0.416
+[2026-12-06 06:26:31] --------------------------------------------------------------------------
+[2026-12-06 06:26:31] [2/3] MODEL: b1_6wa_b2_raw_b3_mi__SE
+[2026-12-06 06:26:31]   built 'b1_6wa_b2_raw_b3_mi__SE': params=170010, reach=96 samples (3.20s @30fps)
+[2026-12-06 06:27:18]     epoch   1 | train_loss=0.8116 val_loss=0.7609 val_hr_mae=7.073 lr=3.0e-05
+[2026-12-06 06:34:14]     epoch  10 | train_loss=0.3816 val_loss=0.5358 val_hr_mae=2.461 lr=3.0e-04
+[2026-12-06 06:47:06]     epoch  20 | train_loss=0.4174 val_loss=0.5943 val_hr_mae=2.398 lr=3.0e-04
+[2026-12-06 07:05:16]     epoch  30 | train_loss=0.5168 val_loss=0.7367 val_hr_mae=2.211 lr=3.0e-04
+[2026-12-06 07:23:27]     epoch  40 | train_loss=0.6092 val_loss=0.8665 val_hr_mae=2.335 lr=3.0e-04
+[2026-12-06 07:41:38]     epoch  50 | train_loss=0.5870 val_loss=0.8759 val_hr_mae=2.198 lr=3.0e-04
+[2026-12-06 07:59:43]     epoch  60 | train_loss=0.5617 val_loss=0.8763 val_hr_mae=2.281 lr=1.5e-04
+[2026-12-06 08:17:44]     epoch  70 | train_loss=0.5456 val_loss=0.8748 val_hr_mae=2.289 lr=7.5e-05
+[2026-12-06 08:35:57]     epoch  80 | train_loss=0.5389 val_loss=0.8753 val_hr_mae=2.501 lr=1.9e-05
+[2026-12-06 08:41:23]     early stop at epoch 83 (no val-HR improvement for 30, after warmup 50)
+[2026-12-06 08:41:23]   trained 'b1_6wa_b2_raw_b3_mi__SE': epochs_run=83 best_val_loss=0.5296 best_val_hr_mae=1.968
+[2026-12-06 08:41:23]   evaluating checkpoint 'best_hr_model.pt' -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/b1_6wa_b2_raw_b3_mi__SE/best_hr_model
+[2026-12-06 08:41:23]   [best_hr_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'old' ...
+[2026-12-06 08:43:15]   WARNING: eval CSV not found at /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/b1_6wa_b2_raw_b3_mi__SE/best_hr_model/EVAL_PROTOCOL_old/tables/ALL_EVAL_RESULTS.csv
+[2026-12-06 08:43:15]   [best_hr_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'prism' ...
+[2026-12-06 08:43:35]   [best_hr_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'toolbox' ...
+[2026-12-06 08:43:46]   evaluating checkpoint 'last_model.pt' -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/b1_6wa_b2_raw_b3_mi__SE/last_model
+[2026-12-06 08:43:46]   [last_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'old' ...
+[2026-12-06 08:45:36]   WARNING: eval CSV not found at /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/b1_6wa_b2_raw_b3_mi__SE/last_model/EVAL_PROTOCOL_old/tables/ALL_EVAL_RESULTS.csv
+[2026-12-06 08:45:36]   [last_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'prism' ...
+[2026-12-06 08:45:56]   [last_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'toolbox' ...
+[2026-12-06 08:46:07]   evaluating checkpoint 'best_loss_model.pt' -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/b1_6wa_b2_raw_b3_mi__SE/best_loss_model
+[2026-12-06 08:46:07]   [best_loss_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'old' ...
+[2026-12-06 08:47:58]   WARNING: eval CSV not found at /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/b1_6wa_b2_raw_b3_mi__SE/best_loss_model/EVAL_PROTOCOL_old/tables/ALL_EVAL_RESULTS.csv
+[2026-12-06 08:47:58]   [best_loss_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'prism' ...
+[2026-12-06 08:48:18]   [best_loss_model.pt] evaluating 'b1_6wa_b2_raw_b3_mi__SE' under 'toolbox' ...
+[2026-12-06 08:48:29]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [best_hr_model.pt | old]: val_model_mae=nan
+[2026-12-06 08:48:29]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [best_hr_model.pt | prism]: val_model_mae=0.595
+[2026-12-06 08:48:29]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [best_hr_model.pt | toolbox]: val_model_mae=0.433
+[2026-12-06 08:48:29]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [last_model.pt | old]: val_model_mae=nan
+[2026-12-06 08:48:29]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [last_model.pt | prism]: val_model_mae=0.517
+[2026-12-06 08:48:29]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [last_model.pt | toolbox]: val_model_mae=0.373
+[2026-12-06 08:48:29]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [best_loss_model.pt | old]: val_model_mae=nan
+[2026-12-06 08:48:29]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [best_loss_model.pt | prism]: val_model_mae=0.617
+[2026-12-06 08:48:29]   DONE 'b1_6wa_b2_raw_b3_mi__SE' [best_loss_model.pt | toolbox]: val_model_mae=0.411
+[2026-12-06 08:48:29] 
+PROTOCOL ABLATION (val model MAE, model x protocol):
+[2026-12-06 08:48:29] 
+protocol                                    prism  toolbox
+model                   checkpoint                        
+MiUNet                  best_hr_model.pt    0.669    0.425
+                        best_loss_model.pt  0.722    0.362
+                        last_model.pt       0.660    0.416
+b1_6wa_b2_raw_b3_mi__SE best_hr_model.pt    0.595    0.433
+                        best_loss_model.pt  0.617    0.411
+                        last_model.pt       0.517    0.373
+[2026-12-06 08:48:29] --------------------------------------------------------------------------
+[2026-12-06 08:48:29] [3/3] MODEL: three_branch_mi_adaptive_branch_weight_b1_6wa
+[2026-12-06 08:48:29]   built 'three_branch_mi_adaptive_branch_weight_b1_6wa': params=170140, reach=96 samples (3.20s @30fps)
+[2026-12-06 08:49:19]     epoch   1 | train_loss=0.8150 val_loss=0.8730 val_hr_mae=10.061 lr=3.0e-05
+[2026-12-06 08:56:46]     epoch  10 | train_loss=0.3855 val_loss=0.5383 val_hr_mae=2.362 lr=3.0e-04
+[2026-12-06 09:25:32]     epoch  20 | train_loss=0.4264 val_loss=0.6188 val_hr_mae=2.859 lr=3.0e-04
+[2026-12-06 10:13:59]     epoch  30 | train_loss=0.5319 val_loss=0.7265 val_hr_mae=2.382 lr=3.0e-04
+[2026-12-06 11:02:59]     epoch  40 | train_loss=0.6320 val_loss=0.8693 val_hr_mae=2.302 lr=3.0e-04
+[2026-12-06 11:51:43]     epoch  50 | train_loss=0.6088 val_loss=0.8768 val_hr_mae=2.170 lr=3.0e-04
+[2026-12-06 12:40:42]     epoch  60 | train_loss=0.5865 val_loss=0.8868 val_hr_mae=2.342 lr=1.5e-04
+[2026-12-06 13:29:49]     epoch  70 | train_loss=0.5733 val_loss=0.8827 val_hr_mae=2.338 lr=7.5e-05
+[2026-12-06 14:18:58]     epoch  80 | train_loss=0.5671 val_loss=0.8745 val_hr_mae=2.374 lr=3.7e-05
+[2026-12-06 15:07:57]     epoch  90 | train_loss=0.5650 val_loss=0.8755 val_hr_mae=2.262 lr=1.0e-05
+[2026-12-06 15:56:54]     epoch 100 | train_loss=0.5623 val_loss=0.8781 val_hr_mae=2.291 lr=1.0e-05
+[2026-12-06 16:06:39]     early stop at epoch 102 (no val-HR improvement for 30, after warmup 50)
+[2026-12-06 16:06:39]   trained 'three_branch_mi_adaptive_branch_weight_b1_6wa': epochs_run=102 best_val_loss=0.5342 best_val_hr_mae=2.096
+[2026-12-06 16:06:39]   evaluating checkpoint 'best_hr_model.pt' -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model
+[2026-12-06 16:06:39]   [best_hr_model.pt] evaluating 'three_branch_mi_adaptive_branch_weight_b1_6wa' under 'old' ...
+[2026-12-06 16:08:35]   WARNING: eval CSV not found at /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model/EVAL_PROTOCOL_old/tables/ALL_EVAL_RESULTS.csv
+[2026-12-06 16:08:35]   [best_hr_model.pt] evaluating 'three_branch_mi_adaptive_branch_weight_b1_6wa' under 'prism' ...
+[2026-12-06 16:08:56]   [best_hr_model.pt] evaluating 'three_branch_mi_adaptive_branch_weight_b1_6wa' under 'toolbox' ...
+[2026-12-06 16:09:07]   evaluating checkpoint 'last_model.pt' -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/three_branch_mi_adaptive_branch_weight_b1_6wa/last_model
+[2026-12-06 16:09:07]   [last_model.pt] evaluating 'three_branch_mi_adaptive_branch_weight_b1_6wa' under 'old' ...
+[2026-12-06 16:11:05]   WARNING: eval CSV not found at /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/three_branch_mi_adaptive_branch_weight_b1_6wa/last_model/EVAL_PROTOCOL_old/tables/ALL_EVAL_RESULTS.csv
+[2026-12-06 16:11:05]   [last_model.pt] evaluating 'three_branch_mi_adaptive_branch_weight_b1_6wa' under 'prism' ...
+[2026-12-06 16:11:25]   [last_model.pt] evaluating 'three_branch_mi_adaptive_branch_weight_b1_6wa' under 'toolbox' ...
+[2026-12-06 16:11:37]   evaluating checkpoint 'best_loss_model.pt' -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model
+[2026-12-06 16:11:37]   [best_loss_model.pt] evaluating 'three_branch_mi_adaptive_branch_weight_b1_6wa' under 'old' ...
+[2026-12-06 16:13:34]   WARNING: eval CSV not found at /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model/EVAL_PROTOCOL_old/tables/ALL_EVAL_RESULTS.csv
+[2026-12-06 16:13:34]   [best_loss_model.pt] evaluating 'three_branch_mi_adaptive_branch_weight_b1_6wa' under 'prism' ...
+[2026-12-06 16:13:55]   [best_loss_model.pt] evaluating 'three_branch_mi_adaptive_branch_weight_b1_6wa' under 'toolbox' ...
+[2026-12-06 16:14:06]   DONE 'three_branch_mi_adaptive_branch_weight_b1_6wa' [best_hr_model.pt | old]: val_model_mae=nan
+[2026-12-06 16:14:06]   DONE 'three_branch_mi_adaptive_branch_weight_b1_6wa' [best_hr_model.pt | prism]: val_model_mae=0.878
+[2026-12-06 16:14:06]   DONE 'three_branch_mi_adaptive_branch_weight_b1_6wa' [best_hr_model.pt | toolbox]: val_model_mae=0.434
+[2026-12-06 16:14:06]   DONE 'three_branch_mi_adaptive_branch_weight_b1_6wa' [last_model.pt | old]: val_model_mae=nan
+[2026-12-06 16:14:06]   DONE 'three_branch_mi_adaptive_branch_weight_b1_6wa' [last_model.pt | prism]: val_model_mae=0.961
+[2026-12-06 16:14:06]   DONE 'three_branch_mi_adaptive_branch_weight_b1_6wa' [last_model.pt | toolbox]: val_model_mae=0.437
+[2026-12-06 16:14:06]   DONE 'three_branch_mi_adaptive_branch_weight_b1_6wa' [best_loss_model.pt | old]: val_model_mae=nan
+[2026-12-06 16:14:06]   DONE 'three_branch_mi_adaptive_branch_weight_b1_6wa' [best_loss_model.pt | prism]: val_model_mae=0.605
+[2026-12-06 16:14:06]   DONE 'three_branch_mi_adaptive_branch_weight_b1_6wa' [best_loss_model.pt | toolbox]: val_model_mae=0.425
+[2026-12-06 16:14:06] 
+PROTOCOL ABLATION (val model MAE, model x protocol):
+[2026-12-06 16:14:06] 
+protocol                                                          prism  toolbox
+model                                         checkpoint                        
+MiUNet                                        best_hr_model.pt    0.669    0.425
+                                              best_loss_model.pt  0.722    0.362
+                                              last_model.pt       0.660    0.416
+b1_6wa_b2_raw_b3_mi__SE                       best_hr_model.pt    0.595    0.433
+                                              best_loss_model.pt  0.617    0.411
+                                              last_model.pt       0.517    0.373
+three_branch_mi_adaptive_branch_weight_b1_6wa best_hr_model.pt    0.878    0.434
+                                              best_loss_model.pt  0.605    0.425
+                                              last_model.pt       0.961    0.437
+[2026-12-06 16:14:06] ==========================================================================
+[2026-12-06 16:14:06] MEGA RUN complete. Summary -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/MEGA_SUMMARY.csv
+[2026-12-06 16:14:06] Ablation table   -> /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/1_Result_ABW_B3_SE_Fixed-2_SEED-123/MEGA_PROTOCOL_ABLATION.csv
+[2026-12-06 16:14:06] ==========================================================================
+[2026-12-06 16:14:06] Generating dashboard...
