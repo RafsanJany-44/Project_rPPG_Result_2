@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIMIC_CHROM Evaluation Dashboard</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #f5f5f5; color: #333; padding: 20px; }
+h1 { text-align: center; margin-bottom: 5px; color: #2B579A; }
+.subtitle { text-align: center; color: #666; margin-bottom: 20px; font-size: 14px; }
+.controls { display: flex; gap: 15px; align-items: center; margin-bottom: 20px;
+             padding: 15px; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.controls label { font-weight: 600; font-size: 14px; }
+.controls select { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; min-width: 200px; }
+.copy-btn { padding: 6px 14px; background: #2B579A; color: #fff; border: none; border-radius: 4px;
+             cursor: pointer; font-size: 12px; margin-bottom: 8px; }
+.copy-btn:hover { background: #1a3d6e; }
+.copy-btn:active { background: #0d2540; }
+.copied { background: #27ae60 !important; }
+.section { display: none; }
+.section.active { display: block; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 30px; background: #fff;
+         box-shadow: 0 1px 3px rgba(0,0,0,0.08); font-size: 12px; }
+th { background: #2B579A; color: #fff; padding: 8px 6px; text-align: center;
+      position: sticky; top: 0; z-index: 10; white-space: nowrap; }
+td { padding: 6px; text-align: center; border: 1px solid #e0e0e0; }
+.model-name { text-align: left; font-weight: 600; white-space: nowrap; min-width: 180px; }
+.chrom-row { background: #FFF3E0; }
+.empty { color: #ccc; }
+.err-low { background: #e8f5e9; color: #2e7d32; font-weight: 600; }
+.err-high { background: #fff3e0; color: #e65100; font-weight: 600; }
+.err-extreme { background: #ffebee; color: #c62828; font-weight: 700; }
+.harm { background: #ffcdd2; color: #b71c1c; font-weight: 700; }
+.rec-list { text-align: left; font-size: 11px; max-width: 300px; word-wrap: break-word; }
+tbody tr:hover { background: #e3f2fd; }
+h3 { margin: 15px 0 8px 0; color: #2B579A; }
+</style>
+</head>
+<body>
+<h1>MIMIC_CHROM — Evaluation Dashboard</h1>
+<p class="subtitle">Auto-generated from: /media/data/rPPG/Code/GitHub/Project_rPPG_Result/Result_Lab_StoryLine-NewDay-Primal</p>
+
+<div class="controls">
+  <label>View:</label>
+  <select id="primary" onchange="updateView()">
+    <option value="mae">MAE Tables</option>
+    <option value="error">Error Analysis</option>
+  </select>
+
+  <label>Detail:</label>
+  <select id="secondary" onchange="updateView()">
+  </select>
+</div>
+
+<!-- MAE Window Val + Train -->
+<div id="sec_mae_window" class="section">
+  <button class="copy-btn" onclick="copyTable(this)">Copy Tables</button>
+  <h3>Validation MAE — Window-Level</h3>
+<table class="mae-table">
+<thead><tr><th rowspan="2">Model + Setup</th><th colspan="3">PURE</th><th colspan="3">TokyoTech</th><th colspan="3">UBFC</th><th colspan="3">Overall</th></tr>
+<tr><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td class="err-low">0.326</td><td class="err-low">0.335</td><td class="err-low">0.119</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.326</td><td class="err-low">0.335</td><td class="err-low">0.119</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td class="err-low">0.382</td><td>1.357</td><td class="err-low">0.128</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.382</td><td>1.357</td><td class="err-low">0.128</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td class="err-low">0.325</td><td class="err-low">0.325</td><td class="err-low">0.128</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.325</td><td class="err-low">0.325</td><td class="err-low">0.128</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td class="err-low">0.313</td><td class="err-low">0.388</td><td class="err-low">0.119</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.313</td><td class="err-low">0.388</td><td class="err-low">0.119</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td class="err-low">0.390</td><td class="err-low">0.439</td><td class="err-low">0.027</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.390</td><td class="err-low">0.439</td><td class="err-low">0.027</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td class="err-low">0.329</td><td class="err-low">0.335</td><td class="err-low">0.119</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.329</td><td class="err-low">0.335</td><td class="err-low">0.119</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td class="err-low">0.326</td><td class="err-low">0.337</td><td class="err-low">0.119</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.326</td><td class="err-low">0.337</td><td class="err-low">0.119</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td class="err-low">0.377</td><td class="err-low">0.458</td><td class="err-low">0.119</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.377</td><td class="err-low">0.458</td><td class="err-low">0.119</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td class="err-low">0.320</td><td class="err-low">0.328</td><td class="err-low">0.119</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.320</td><td class="err-low">0.328</td><td class="err-low">0.119</td></tr>
+<tr class="chrom-row"><td class="model-name">CHROM (baseline)</td><td class="err-low">0.394</td><td class="err-low">0.469</td><td class="err-low">0.403</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.394</td><td class="err-low">0.469</td><td class="err-low">0.403</td></tr>
+</tbody></table>
+
+  <h3>Training MAE — Window-Level</h3>
+<table class="mae-table">
+<thead><tr><th rowspan="2">Model + Setup</th><th colspan="3">PURE</th><th colspan="3">TokyoTech</th><th colspan="3">UBFC</th><th colspan="3">Overall</th></tr>
+<tr><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td class="err-low">0.394</td><td>0.509</td><td class="err-low">0.206</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.394</td><td>0.509</td><td class="err-low">0.206</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td>0.659</td><td class="err-high">2.058</td><td>0.582</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td>0.659</td><td class="err-high">2.058</td><td>0.582</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td class="err-low">0.379</td><td class="err-low">0.473</td><td class="err-low">0.215</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.379</td><td class="err-low">0.473</td><td class="err-low">0.215</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td class="err-low">0.414</td><td>0.562</td><td class="err-low">0.196</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.414</td><td>0.562</td><td class="err-low">0.196</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td>0.651</td><td>0.643</td><td class="err-low">0.269</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td>0.651</td><td>0.643</td><td class="err-low">0.269</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td class="err-low">0.384</td><td>0.511</td><td class="err-low">0.196</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.384</td><td>0.511</td><td class="err-low">0.196</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td class="err-low">0.402</td><td>0.572</td><td class="err-low">0.201</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.402</td><td>0.572</td><td class="err-low">0.201</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td>0.632</td><td>0.906</td><td class="err-low">0.285</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td>0.632</td><td>0.906</td><td class="err-low">0.285</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td class="err-low">0.383</td><td>0.573</td><td class="err-low">0.201</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.383</td><td>0.573</td><td class="err-low">0.201</td></tr>
+<tr class="chrom-row"><td class="model-name">CHROM (baseline)</td><td>0.655</td><td>0.844</td><td>0.638</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td>0.655</td><td>0.844</td><td>0.638</td></tr>
+</tbody></table>
+
+</div>
+
+<!-- MAE Recording Val + Train -->
+<div id="sec_mae_recording" class="section">
+  <button class="copy-btn" onclick="copyTable(this)">Copy Tables</button>
+  <h3>Validation MAE — Recording-Level (summary.txt)</h3>
+<table class="mae-table">
+<thead><tr><th rowspan="2">Model + Setup</th><th colspan="3">PURE</th><th colspan="3">TokyoTech</th><th colspan="3">UBFC</th><th colspan="3">Overall</th></tr>
+<tr><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td class="err-low">0.329</td><td class="err-low">0.327</td><td class="err-low">0.119</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.329</td><td class="err-low">0.327</td><td class="err-low">0.119</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td class="err-low">0.385</td><td>1.336</td><td class="err-low">0.128</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.385</td><td>1.336</td><td class="err-low">0.128</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td class="err-low">0.328</td><td class="err-low">0.319</td><td class="err-low">0.128</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.328</td><td class="err-low">0.319</td><td class="err-low">0.128</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td class="err-low">0.318</td><td class="err-low">0.382</td><td class="err-low">0.119</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.318</td><td class="err-low">0.382</td><td class="err-low">0.119</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td class="err-low">0.394</td><td class="err-low">0.427</td><td class="err-low">0.027</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.394</td><td class="err-low">0.427</td><td class="err-low">0.027</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td class="err-low">0.332</td><td class="err-low">0.331</td><td class="err-low">0.119</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.332</td><td class="err-low">0.331</td><td class="err-low">0.119</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td class="err-low">0.329</td><td class="err-low">0.331</td><td class="err-low">0.119</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.329</td><td class="err-low">0.331</td><td class="err-low">0.119</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td class="err-low">0.380</td><td class="err-low">0.447</td><td class="err-low">0.119</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.380</td><td class="err-low">0.447</td><td class="err-low">0.119</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td class="err-low">0.322</td><td class="err-low">0.322</td><td class="err-low">0.119</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.322</td><td class="err-low">0.322</td><td class="err-low">0.119</td></tr>
+</tbody></table>
+
+  <h3>Training MAE — Recording-Level (summary.txt)</h3>
+<table class="mae-table">
+<thead><tr><th rowspan="2">Model + Setup</th><th colspan="3">PURE</th><th colspan="3">TokyoTech</th><th colspan="3">UBFC</th><th colspan="3">Overall</th></tr>
+<tr><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td class="err-low">0.397</td><td>0.518</td><td class="err-low">0.206</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.397</td><td>0.518</td><td class="err-low">0.206</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td>0.680</td><td class="err-high">2.074</td><td>0.582</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td>0.680</td><td class="err-high">2.074</td><td>0.582</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td class="err-low">0.381</td><td class="err-low">0.480</td><td class="err-low">0.215</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.381</td><td class="err-low">0.480</td><td class="err-low">0.215</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td class="err-low">0.421</td><td>0.574</td><td class="err-low">0.196</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.421</td><td>0.574</td><td class="err-low">0.196</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td>0.673</td><td>0.661</td><td class="err-low">0.269</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td>0.673</td><td>0.661</td><td class="err-low">0.269</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td class="err-low">0.388</td><td>0.521</td><td class="err-low">0.196</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.388</td><td>0.521</td><td class="err-low">0.196</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td class="err-low">0.407</td><td>0.586</td><td class="err-low">0.201</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.407</td><td>0.586</td><td class="err-low">0.201</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td>0.650</td><td>0.939</td><td class="err-low">0.285</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td>0.650</td><td>0.939</td><td class="err-low">0.285</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td class="err-low">0.386</td><td>0.586</td><td class="err-low">0.201</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-low">0.386</td><td>0.586</td><td class="err-low">0.201</td></tr>
+</tbody></table>
+
+</div>
+
+<!-- Error Old -->
+<div id="sec_error_old" class="section">
+  <button class="copy-btn" onclick="copyTable(this)">Copy Tables</button>
+  <h3>Training — Error Type Counts (Old@1BPM)</h3>
+<table class="error-table">
+<thead><tr><th>Model</th><th>N</th><th>≤1 BPM</th><th>1-2 BPM</th><th>2-3 BPM</th><th>3-5 BPM</th><th>&gt;5 BPM</th><th>SubH</th><th>SupH</th><th>3:2</th><th>Large Err</th><th>Max Err</th><th>Max Error Recording(s)</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td>2916</td><td>2316 (79.4%)</td><td>561 (19.2%)</td><td>16 (0.5%)</td><td>6 (0.2%)</td><td>17 (0.6%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>17</td><td class="err-extreme">29.0 BPM</td><td class="rec-list">PURE|2; PURE|5; PURE|7</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td>2916</td><td>2264 (77.6%)</td><td>580 (19.9%)</td><td>19 (0.7%)</td><td>10 (0.3%)</td><td>43 (1.5%)</td><td class="">0</td><td class="harm">2</td><td class="harm">2</td><td>39</td><td class="err-extreme">65.0 BPM</td><td class="rec-list">PURE|2; PURE|5; PURE|7</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td>2916</td><td>2316 (79.4%)</td><td>566 (19.4%)</td><td>13 (0.4%)</td><td>5 (0.2%)</td><td>16 (0.5%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>16</td><td class="err-high">20.0 BPM</td><td class="rec-list">PURE|2; PURE|5; PURE|7</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td>2916</td><td>2302 (78.9%)</td><td>570 (19.5%)</td><td>19 (0.7%)</td><td>7 (0.2%)</td><td>18 (0.6%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>18</td><td class="err-extreme">32.0 BPM</td><td class="rec-list">PURE|2; PURE|5</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td>2916</td><td>2259 (77.5%)</td><td>584 (20.0%)</td><td>24 (0.8%)</td><td>10 (0.3%)</td><td>39 (1.3%)</td><td class="">0</td><td class="harm">2</td><td class="harm">4</td><td>33</td><td class="err-extreme">86.0 BPM</td><td class="rec-list">PURE|2; PURE|5</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td>2916</td><td>2300 (78.9%)</td><td>581 (19.9%)</td><td>17 (0.6%)</td><td>3 (0.1%)</td><td>15 (0.5%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>15</td><td class="err-high">19.0 BPM</td><td class="rec-list">PURE|2; PURE|5; PURE|7</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td>2916</td><td>2311 (79.3%)</td><td>564 (19.3%)</td><td>21 (0.7%)</td><td>4 (0.1%)</td><td>16 (0.5%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>16</td><td class="err-extreme">33.0 BPM</td><td class="rec-list">PURE|2; PURE|5; PURE|7</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td>2916</td><td>2284 (78.3%)</td><td>557 (19.1%)</td><td>19 (0.7%)</td><td>12 (0.4%)</td><td>44 (1.5%)</td><td class="">0</td><td class="harm">2</td><td class="harm">4</td><td>38</td><td class="err-extreme">82.0 BPM</td><td class="rec-list">PURE|2; PURE|5; PURE|7</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td>2916</td><td>2301 (78.9%)</td><td>574 (19.7%)</td><td>23 (0.8%)</td><td>3 (0.1%)</td><td>15 (0.5%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>15</td><td class="err-high">12.0 BPM</td><td class="rec-list">PURE|2; PURE|5; PURE|7</td></tr>
+</tbody></table>
+
+  <h3>Validation — Error Type Counts (Old@1BPM)</h3>
+<table class="error-table">
+<thead><tr><th>Model</th><th>N</th><th>≤1 BPM</th><th>1-2 BPM</th><th>2-3 BPM</th><th>3-5 BPM</th><th>&gt;5 BPM</th><th>SubH</th><th>SupH</th><th>3:2</th><th>Large Err</th><th>Max Err</th><th>Max Error Recording(s)</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td>754</td><td>616 (81.7%)</td><td>135 (17.9%)</td><td>2 (0.3%)</td><td>0 (0.0%)</td><td>1 (0.1%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>1</td><td class="">8.0 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td>754</td><td>584 (77.5%)</td><td>163 (21.6%)</td><td>4 (0.5%)</td><td>1 (0.1%)</td><td>2 (0.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>2</td><td class="err-high">18.0 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td>754</td><td>624 (82.8%)</td><td>125 (16.6%)</td><td>2 (0.3%)</td><td>2 (0.3%)</td><td>1 (0.1%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>1</td><td class="">8.0 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td>754</td><td>633 (84.0%)</td><td>117 (15.5%)</td><td>2 (0.3%)</td><td>1 (0.1%)</td><td>1 (0.1%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>1</td><td class="">7.0 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td>754</td><td>582 (77.2%)</td><td>166 (22.0%)</td><td>4 (0.5%)</td><td>0 (0.0%)</td><td>2 (0.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>2</td><td class="err-high">18.0 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td>754</td><td>620 (82.2%)</td><td>131 (17.4%)</td><td>1 (0.1%)</td><td>1 (0.1%)</td><td>1 (0.1%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>1</td><td class="">7.0 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td>754</td><td>621 (82.4%)</td><td>129 (17.1%)</td><td>2 (0.3%)</td><td>1 (0.1%)</td><td>1 (0.1%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>1</td><td class="">7.0 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td>754</td><td>593 (78.6%)</td><td>156 (20.7%)</td><td>2 (0.3%)</td><td>1 (0.1%)</td><td>2 (0.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>2</td><td class="err-high">18.0 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td>754</td><td>626 (83.0%)</td><td>124 (16.4%)</td><td>2 (0.3%)</td><td>1 (0.1%)</td><td>1 (0.1%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>1</td><td class="">7.0 BPM</td><td class="rec-list">PURE|10</td></tr>
+</tbody></table>
+
+</div>
+
+<!-- Error PRISM -->
+<div id="sec_error_prism" class="section">
+  <button class="copy-btn" onclick="copyTable(this)">Copy Tables</button>
+  <h3>Training — Error Type Counts (PRISM)</h3>
+<table class="error-table">
+<thead><tr><th>Model</th><th>N</th><th>≤1 BPM</th><th>1-2 BPM</th><th>2-3 BPM</th><th>3-5 BPM</th><th>&gt;5 BPM</th><th>SubH</th><th>SupH</th><th>3:2</th><th>Large Err</th><th>Max Err</th><th>Max Error Recording(s)</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td>301</td><td>288 (95.7%)</td><td>5 (1.7%)</td><td>1 (0.3%)</td><td>0 (0.0%)</td><td>7 (2.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>7</td><td class="err-high">15.1 BPM</td><td class="rec-list">PURE|2; PURE|5; PURE|7</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td>301</td><td>121 (40.2%)</td><td>122 (40.5%)</td><td>35 (11.6%)</td><td>10 (3.3%)</td><td>13 (4.3%)</td><td class="harm">1</td><td class="harm">1</td><td class="">0</td><td>11</td><td class="err-extreme">73.8 BPM</td><td class="rec-list">PURE|2; PURE|5; PURE|7; PURE|8</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td>301</td><td>290 (96.3%)</td><td>4 (1.3%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>7 (2.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>7</td><td class="err-high">12.8 BPM</td><td class="rec-list">PURE|2; PURE|4; PURE|5; PURE|7</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td>301</td><td>290 (96.3%)</td><td>4 (1.3%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>7 (2.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>7</td><td class="err-extreme">31.2 BPM</td><td class="rec-list">PURE|2; PURE|5; PURE|7</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td>301</td><td>281 (93.4%)</td><td>8 (2.7%)</td><td>4 (1.3%)</td><td>1 (0.3%)</td><td>7 (2.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>7</td><td class="err-extreme">32.2 BPM</td><td class="rec-list">PURE|2; PURE|5; PURE|7</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td>301</td><td>291 (96.7%)</td><td>2 (0.7%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>8 (2.7%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>8</td><td class="err-high">14.9 BPM</td><td class="rec-list">PURE|2; PURE|4; PURE|5; PURE|7</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td>301</td><td>287 (95.3%)</td><td>6 (2.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>8 (2.7%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>8</td><td class="err-extreme">32.7 BPM</td><td class="rec-list">PURE|2; PURE|4; PURE|5; PURE|7</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td>301</td><td>278 (92.4%)</td><td>9 (3.0%)</td><td>1 (0.3%)</td><td>1 (0.3%)</td><td>12 (4.0%)</td><td class="">0</td><td class="harm">1</td><td class="">0</td><td>11</td><td class="err-extreme">49.2 BPM</td><td class="rec-list">PURE|2; PURE|5; PURE|7</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td>301</td><td>289 (96.0%)</td><td>4 (1.3%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>8 (2.7%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>8</td><td class="err-extreme">33.0 BPM</td><td class="rec-list">PURE|2; PURE|4; PURE|5; PURE|7</td></tr>
+</tbody></table>
+
+  <h3>Validation — Error Type Counts (PRISM)</h3>
+<table class="error-table">
+<thead><tr><th>Model</th><th>N</th><th>≤1 BPM</th><th>1-2 BPM</th><th>2-3 BPM</th><th>3-5 BPM</th><th>&gt;5 BPM</th><th>SubH</th><th>SupH</th><th>3:2</th><th>Large Err</th><th>Max Err</th><th>Max Error Recording(s)</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td>77</td><td>76 (98.7%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>1 (1.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>1</td><td class="">6.2 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td>77</td><td>33 (42.9%)</td><td>27 (35.1%)</td><td>9 (11.7%)</td><td>8 (10.4%)</td><td>0 (0.0%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>0</td><td class="">4.2 BPM</td><td class="rec-list">—</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td>77</td><td>76 (98.7%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>1 (1.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>1</td><td class="">6.2 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td>77</td><td>75 (97.4%)</td><td>1 (1.3%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>1 (1.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>1</td><td class="">5.9 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td>77</td><td>76 (98.7%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>1 (1.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>1</td><td class="">6.0 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td>77</td><td>75 (97.4%)</td><td>1 (1.3%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>1 (1.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>1</td><td class="">6.2 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td>77</td><td>76 (98.7%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>1 (1.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>1</td><td class="">6.3 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td>77</td><td>76 (98.7%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>1 (1.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>1</td><td class="">6.5 BPM</td><td class="rec-list">PURE|10</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td>77</td><td>76 (98.7%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>1 (1.3%)</td><td class="">0</td><td class="">0</td><td class="">0</td><td>1</td><td class="">6.4 BPM</td><td class="rec-list">PURE|10</td></tr>
+</tbody></table>
+
+</div>
+
+<script>
+const secondaryOptions = {
+  mae: [
+    {value: "mae_window",    label: "Window-Level MAE"},
+    {value: "mae_recording", label: "Recording-Level MAE (summary.txt)"},
+  ],
+  error: [
+    {value: "error_old",   label: "Old@1BPM Protocol Errors"},
+    {value: "error_prism", label: "PRISM Protocol Errors"},
+  ],
+};
+
+function updateView() {
+  const primary = document.getElementById("primary").value;
+  const secSelect = document.getElementById("secondary");
+
+  // Update secondary options
+  const opts = secondaryOptions[primary];
+  const currentSec = secSelect.value;
+  secSelect.innerHTML = "";
+  opts.forEach(o => {
+    const opt = document.createElement("option");
+    opt.value = o.value;
+    opt.textContent = o.label;
+    secSelect.appendChild(opt);
+  });
+
+  // Keep selection if still valid
+  if (opts.some(o => o.value === currentSec)) {
+    secSelect.value = currentSec;
+  }
+
+  // Show/hide sections
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  const activeId = "sec_" + secSelect.value;
+  const el = document.getElementById(activeId);
+  if (el) el.classList.add("active");
+}
+
+function copyTable(btn) {
+  const section = btn.parentElement;
+  const tables = section.querySelectorAll("table");
+  let text = "";
+  tables.forEach((table, idx) => {
+    // Get preceding h3
+    const h3 = table.previousElementSibling;
+    if (h3 && h3.tagName === "H3") text += h3.textContent + "\n";
+
+    const rows = table.querySelectorAll("tr");
+    rows.forEach(row => {
+      const cells = row.querySelectorAll("th, td");
+      const vals = Array.from(cells).map(c => c.textContent.trim());
+      text += vals.join("\t") + "\n";
+    });
+    text += "\n";
+  });
+
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = "Copied!";
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.textContent = "Copy Tables";
+      btn.classList.remove("copied");
+    }, 2000);
+  });
+}
+
+// Initialize
+updateView();
+</script>
+</body>
+</html>
