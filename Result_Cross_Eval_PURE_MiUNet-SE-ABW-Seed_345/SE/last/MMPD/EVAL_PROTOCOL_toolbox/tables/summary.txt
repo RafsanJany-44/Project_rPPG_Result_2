@@ -1,0 +1,55 @@
+================================================================================
+EVALUATION CONFIGURATION
+================================================================================
+
+Protocol:      rPPG-Toolbox Protocol  (key='toolbox')
+Checkpoint:    /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/Result_ABW_B3_SE_PURE-Trained_SEED-345/b1_6wa_b2_raw_b3_mi__SE/last_model.pt
+Manifest:      /media/data/rPPG/Code/GitHub/Project_rPPG_2.0/Dataset/3_ROI/MMPD_RAW/manifest_split.csv
+Window:        10.0s
+Stride:        10.0s
+Aggregation:   video
+FFT nfft:      16384  (None = signal length)
+Bandpass:      0.75-2.5 Hz, order 2
+Note:          protocol-only evaluation (no dual-band harmonic check)
+HR range:      45.0-150.0 BPM (GT max 150.0)
+Hann taper:    False
+G_SNR thresh:  1.7
+
+================================================================================
+SPLIT-WISE SUMMARY
+================================================================================
+
+Split: train
+  N=520
+  Model: HR MAE=11.077 BPM | Pearson=0.027
+  CHROM: HR MAE=14.951 BPM | Pearson=-0.061
+
+Split: val
+  N=140
+  Model: HR MAE=11.115 BPM | Pearson=0.040
+  CHROM: HR MAE=14.155 BPM | Pearson=-0.089
+
+================================================================================
+EXTENDED METRICS (MAE / RMSE / SD / Acc@5BPM)
+================================================================================
+
+Split: train
+  Model: MAE=11.077  RMSE=18.531  SD=14.856  Acc@5=52.5%
+  CHROM: MAE=14.951  RMSE=22.655  SD=17.021  Acc@5=44.8%
+
+Split: val
+  Model: MAE=11.115  RMSE=19.230  SD=15.693  Acc@5=56.4%
+  CHROM: MAE=14.155  RMSE=22.132  SD=17.014  Acc@5=48.6%
+
+================================================================================
+DATASET + SPLIT SUMMARY
+================================================================================
+
+Dataset=MMPD | Split=train | N=520
+  Model: HR MAE=11.077 | Pearson=0.027
+  CHROM: HR MAE=14.951 | Pearson=-0.061
+
+Dataset=MMPD | Split=val | N=140
+  Model: HR MAE=11.115 | Pearson=0.040
+  CHROM: HR MAE=14.155 | Pearson=-0.089
+
