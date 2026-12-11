@@ -1,0 +1,55 @@
+================================================================================
+EVALUATION CONFIGURATION
+================================================================================
+
+Protocol:      Old Approach  (key='old')
+Checkpoint:    /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/Result_ABW_B3_SE_PURE-Trained_SEED-123/three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model.pt
+Manifest:      /media/data/rPPG/Code/GitHub/Project_rPPG_2.0/Dataset/3_ROI/MMPD_RAW/manifest_split.csv
+Window:        8.0s
+Stride:        1.0s
+Aggregation:   window
+FFT nfft:      1800  (None = signal length)
+Bandpass:      0.67-3.0 Hz, order 3
+Note:          protocol-only evaluation (no dual-band harmonic check)
+HR range:      40.0-180.0 BPM (GT max 150.0)
+Hann taper:    False
+G_SNR thresh:  1.7
+
+================================================================================
+SPLIT-WISE SUMMARY
+================================================================================
+
+Split: train
+  N=520
+  Model: HR MAE=16.268 BPM | Pearson=0.026
+  CHROM: HR MAE=19.998 BPM | Pearson=-0.070
+
+Split: val
+  N=140
+  Model: HR MAE=15.000 BPM | Pearson=0.029
+  CHROM: HR MAE=19.950 BPM | Pearson=-0.105
+
+================================================================================
+EXTENDED METRICS (MAE / RMSE / SD / Acc@5BPM)
+================================================================================
+
+Split: train
+  Model: MAE=16.268  RMSE=19.578  SD=10.892  Acc@5=11.5%
+  CHROM: MAE=19.998  RMSE=23.844  SD=12.985  Acc@5=9.6%
+
+Split: val
+  Model: MAE=15.000  RMSE=18.690  SD=11.150  Acc@5=21.4%
+  CHROM: MAE=19.950  RMSE=24.180  SD=13.664  Acc@5=17.9%
+
+================================================================================
+DATASET + SPLIT SUMMARY
+================================================================================
+
+Dataset=MMPD | Split=train | N=520
+  Model: HR MAE=16.268 | Pearson=0.026
+  CHROM: HR MAE=19.998 | Pearson=-0.070
+
+Dataset=MMPD | Split=val | N=140
+  Model: HR MAE=15.000 | Pearson=0.029
+  CHROM: HR MAE=19.950 | Pearson=-0.105
+
