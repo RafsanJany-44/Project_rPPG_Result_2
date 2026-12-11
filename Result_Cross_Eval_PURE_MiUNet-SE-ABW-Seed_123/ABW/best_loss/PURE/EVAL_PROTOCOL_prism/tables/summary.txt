@@ -1,0 +1,42 @@
+================================================================================
+EVALUATION CONFIGURATION
+================================================================================
+
+Protocol:      PRISM Protocol  (key='prism')
+Checkpoint:    /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/Result_ABW_B3_SE_PURE-Trained_SEED-123/three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model.pt
+Manifest:      /media/data/rPPG/Code/GitHub/Project_rPPG_2.0/Dataset/3_ROI/PURE_RAW/manifest_split.csv
+Window:        10.0s
+Stride:        10.0s
+Aggregation:   window
+FFT nfft:      16384  (None = signal length)
+Bandpass:      0.75-2.5 Hz, order 2
+Note:          protocol-only evaluation (no dual-band harmonic check)
+HR range:      45.0-150.0 BPM (GT max 150.0)
+Hann taper:    False
+G_SNR thresh:  1.7
+
+================================================================================
+SPLIT-WISE SUMMARY
+================================================================================
+
+Split: val
+  N=12
+  Model: HR MAE=0.451 BPM | Pearson=0.834
+  CHROM: HR MAE=0.456 BPM | Pearson=0.706
+
+================================================================================
+EXTENDED METRICS (MAE / RMSE / SD / Acc@5BPM)
+================================================================================
+
+Split: val
+  Model: MAE=0.451  RMSE=0.527  SD=0.271  Acc@5=100.0%
+  CHROM: MAE=0.456  RMSE=0.606  SD=0.399  Acc@5=100.0%
+
+================================================================================
+DATASET + SPLIT SUMMARY
+================================================================================
+
+Dataset=PURE | Split=val | N=12
+  Model: HR MAE=0.451 | Pearson=0.834
+  CHROM: HR MAE=0.456 | Pearson=0.706
+
