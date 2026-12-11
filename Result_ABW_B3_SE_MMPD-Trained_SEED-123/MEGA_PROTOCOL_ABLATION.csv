@@ -1,0 +1,10 @@
+model,checkpoint,prism,toolbox
+MiUNet,best_hr_model.pt,10.891898018973214,8.460257393973214
+MiUNet,best_loss_model.pt,9.942496163504464,9.153965541294642
+MiUNet,last_model.pt,11.040475027901786,8.632899693080358
+b1_6wa_b2_raw_b3_mi__SE,best_hr_model.pt,10.763070242745536,8.862043108258929
+b1_6wa_b2_raw_b3_mi__SE,best_loss_model.pt,11.235874720982142,8.144008091517858
+b1_6wa_b2_raw_b3_mi__SE,last_model.pt,13.0059814453125,10.106637137276786
+three_branch_mi_adaptive_branch_weight_b1_6wa,best_hr_model.pt,11.146283830915179,8.612496512276786
+three_branch_mi_adaptive_branch_weight_b1_6wa,best_loss_model.pt,10.179486955915179,8.375505719866071
+three_branch_mi_adaptive_branch_weight_b1_6wa,last_model.pt,11.524527413504464,10.135672433035714
