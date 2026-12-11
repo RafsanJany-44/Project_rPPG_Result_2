@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIMIC_CHROM Evaluation Dashboard</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #f5f5f5; color: #333; padding: 20px; }
+h1 { text-align: center; margin-bottom: 5px; color: #2B579A; }
+.subtitle { text-align: center; color: #666; margin-bottom: 20px; font-size: 14px; }
+.controls { display: flex; gap: 15px; align-items: center; margin-bottom: 20px;
+             padding: 15px; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.controls label { font-weight: 600; font-size: 14px; }
+.controls select { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; min-width: 200px; }
+.copy-btn { padding: 6px 14px; background: #2B579A; color: #fff; border: none; border-radius: 4px;
+             cursor: pointer; font-size: 12px; margin-bottom: 8px; }
+.copy-btn:hover { background: #1a3d6e; }
+.copy-btn:active { background: #0d2540; }
+.copied { background: #27ae60 !important; }
+.section { display: none; }
+.section.active { display: block; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 30px; background: #fff;
+         box-shadow: 0 1px 3px rgba(0,0,0,0.08); font-size: 12px; }
+th { background: #2B579A; color: #fff; padding: 8px 6px; text-align: center;
+      position: sticky; top: 0; z-index: 10; white-space: nowrap; }
+td { padding: 6px; text-align: center; border: 1px solid #e0e0e0; }
+.model-name { text-align: left; font-weight: 600; white-space: nowrap; min-width: 180px; }
+.chrom-row { background: #FFF3E0; }
+.empty { color: #ccc; }
+.err-low { background: #e8f5e9; color: #2e7d32; font-weight: 600; }
+.err-high { background: #fff3e0; color: #e65100; font-weight: 600; }
+.err-extreme { background: #ffebee; color: #c62828; font-weight: 700; }
+.harm { background: #ffcdd2; color: #b71c1c; font-weight: 700; }
+.rec-list { text-align: left; font-size: 11px; max-width: 300px; word-wrap: break-word; }
+tbody tr:hover { background: #e3f2fd; }
+h3 { margin: 15px 0 8px 0; color: #2B579A; }
+</style>
+</head>
+<body>
+<h1>MIMIC_CHROM — Evaluation Dashboard</h1>
+<p class="subtitle">Auto-generated from: /media/data/rPPG/Code/GitHub/Project_rPPG_Result/Result_Lab_StoryLine-NewDay-Primal</p>
+
+<div class="controls">
+  <label>View:</label>
+  <select id="primary" onchange="updateView()">
+    <option value="mae">MAE Tables</option>
+    <option value="error">Error Analysis</option>
+  </select>
+
+  <label>Detail:</label>
+  <select id="secondary" onchange="updateView()">
+  </select>
+</div>
+
+<!-- MAE Window Val + Train -->
+<div id="sec_mae_window" class="section">
+  <button class="copy-btn" onclick="copyTable(this)">Copy Tables</button>
+  <h3>Validation MAE — Window-Level</h3>
+<table class="mae-table">
+<thead><tr><th rowspan="2">Model + Setup</th><th colspan="3">PURE</th><th colspan="3">TokyoTech</th><th colspan="3">UBFC</th><th colspan="3">Overall</th></tr>
+<tr><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">12.604</td><td class="err-extreme">10.763</td><td class="err-extreme">7.887</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">12.594</td><td class="err-extreme">11.067</td><td class="err-extreme">9.399</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">13.154</td><td class="err-extreme">11.383</td><td class="err-extreme">8.106</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">13.121</td><td class="err-extreme">11.701</td><td class="err-extreme">9.447</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">11.649</td><td class="err-extreme">10.000</td><td class="err-extreme">7.969</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">14.338</td><td class="err-extreme">13.262</td><td class="err-extreme">10.848</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">13.041</td><td class="err-extreme">11.282</td><td class="err-extreme">9.436</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">12.577</td><td class="err-extreme">10.385</td><td class="err-extreme">8.500</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">13.502</td><td class="err-extreme">12.194</td><td class="err-extreme">9.027</td></tr>
+<tr class="chrom-row"><td class="model-name">CHROM (baseline)</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">19.950</td><td class="err-extreme">16.295</td><td class="err-extreme">14.155</td></tr>
+</tbody></table>
+
+  <h3>Training MAE — Window-Level</h3>
+<table class="mae-table">
+<thead><tr><th rowspan="2">Model + Setup</th><th colspan="3">PURE</th><th colspan="3">TokyoTech</th><th colspan="3">UBFC</th><th colspan="3">Overall</th></tr>
+<tr><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">8.203</td><td class="err-extreme">7.514</td><td class="err-extreme">5.660</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">13.657</td><td class="err-extreme">11.922</td><td class="err-extreme">8.708</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">6.591</td><td class="err-extreme">6.672</td><td class="err-high">4.958</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">7.971</td><td class="err-extreme">7.322</td><td class="err-extreme">5.089</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">12.979</td><td class="err-extreme">11.372</td><td class="err-extreme">7.728</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">5.650</td><td class="err-extreme">5.763</td><td class="err-high">3.744</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">7.930</td><td class="err-extreme">7.639</td><td class="err-extreme">5.651</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">13.870</td><td class="err-extreme">11.676</td><td class="err-extreme">8.732</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">6.414</td><td class="err-extreme">6.673</td><td class="err-high">4.363</td></tr>
+<tr class="chrom-row"><td class="model-name">CHROM (baseline)</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">19.998</td><td class="err-extreme">16.003</td><td class="err-extreme">14.951</td></tr>
+</tbody></table>
+
+</div>
+
+<!-- MAE Recording Val + Train -->
+<div id="sec_mae_recording" class="section">
+  <button class="copy-btn" onclick="copyTable(this)">Copy Tables</button>
+  <h3>Validation MAE — Recording-Level (summary.txt)</h3>
+<table class="mae-table">
+<thead><tr><th rowspan="2">Model + Setup</th><th colspan="3">PURE</th><th colspan="3">TokyoTech</th><th colspan="3">UBFC</th><th colspan="3">Overall</th></tr>
+<tr><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">12.604</td><td class="err-extreme">10.763</td><td class="err-extreme">7.887</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">12.594</td><td class="err-extreme">11.067</td><td class="err-extreme">9.399</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">13.154</td><td class="err-extreme">11.383</td><td class="err-extreme">8.106</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">13.121</td><td class="err-extreme">11.701</td><td class="err-extreme">9.447</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">11.649</td><td class="err-extreme">10.000</td><td class="err-extreme">7.969</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">14.338</td><td class="err-extreme">13.262</td><td class="err-extreme">10.848</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">13.041</td><td class="err-extreme">11.282</td><td class="err-extreme">9.436</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">12.577</td><td class="err-extreme">10.385</td><td class="err-extreme">8.500</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">13.502</td><td class="err-extreme">12.194</td><td class="err-extreme">9.027</td></tr>
+</tbody></table>
+
+  <h3>Training MAE — Recording-Level (summary.txt)</h3>
+<table class="mae-table">
+<thead><tr><th rowspan="2">Model + Setup</th><th colspan="3">PURE</th><th colspan="3">TokyoTech</th><th colspan="3">UBFC</th><th colspan="3">Overall</th></tr>
+<tr><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th><th>Old@1BPM</th><th>PRISM</th><th>Toolbox</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">8.203</td><td class="err-extreme">7.514</td><td class="err-extreme">5.660</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">13.657</td><td class="err-extreme">11.922</td><td class="err-extreme">8.708</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">6.591</td><td class="err-extreme">6.672</td><td class="err-high">4.958</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">7.971</td><td class="err-extreme">7.322</td><td class="err-extreme">5.089</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">12.979</td><td class="err-extreme">11.372</td><td class="err-extreme">7.728</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">5.650</td><td class="err-extreme">5.763</td><td class="err-high">3.744</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">7.930</td><td class="err-extreme">7.639</td><td class="err-extreme">5.651</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">13.870</td><td class="err-extreme">11.676</td><td class="err-extreme">8.732</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="err-extreme">6.414</td><td class="err-extreme">6.673</td><td class="err-high">4.363</td></tr>
+</tbody></table>
+
+</div>
+
+<!-- Error Old -->
+<div id="sec_error_old" class="section">
+  <button class="copy-btn" onclick="copyTable(this)">Copy Tables</button>
+  <h3>Training — Error Type Counts (Old@1BPM)</h3>
+<table class="error-table">
+<thead><tr><th>Model</th><th>N</th><th>≤1 BPM</th><th>1-2 BPM</th><th>2-3 BPM</th><th>3-5 BPM</th><th>&gt;5 BPM</th><th>SubH</th><th>SupH</th><th>3:2</th><th>Large Err</th><th>Max Err</th><th>Max Error Recording(s)</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td>27560</td><td>13548 (49.2%)</td><td>3659 (13.3%)</td><td>1567 (5.7%)</td><td>1261 (4.6%)</td><td>7525 (27.3%)</td><td class="harm">198</td><td class="harm">196</td><td class="harm">255</td><td>6531</td><td class="err-extreme">105.0 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td>27560</td><td>9449 (34.3%)</td><td>2622 (9.5%)</td><td>1239 (4.5%)</td><td>1082 (3.9%)</td><td>13168 (47.8%)</td><td class="harm">357</td><td class="harm">226</td><td class="harm">523</td><td>11289</td><td class="err-extreme">106.0 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td>27560</td><td>15195 (55.1%)</td><td>3789 (13.7%)</td><td>1539 (5.6%)</td><td>1181 (4.3%)</td><td>5856 (21.2%)</td><td class="harm">212</td><td class="harm">146</td><td class="harm">176</td><td>5017</td><td class="err-extreme">107.0 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td>27560</td><td>13268 (48.1%)</td><td>3525 (12.8%)</td><td>1593 (5.8%)</td><td>1290 (4.7%)</td><td>7884 (28.6%)</td><td class="harm">275</td><td class="harm">111</td><td class="harm">193</td><td>6727</td><td class="err-extreme">111.0 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td>27560</td><td>10032 (36.4%)</td><td>2778 (10.1%)</td><td>1271 (4.6%)</td><td>1169 (4.2%)</td><td>12310 (44.7%)</td><td class="harm">188</td><td class="harm">322</td><td class="harm">585</td><td>10773</td><td class="err-extreme">105.0 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td>27560</td><td>15331 (55.6%)</td><td>3890 (14.1%)</td><td>1562 (5.7%)</td><td>1231 (4.5%)</td><td>5546 (20.1%)</td><td class="harm">140</td><td class="harm">107</td><td class="harm">115</td><td>4868</td><td class="err-extreme">109.0 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td>27560</td><td>13569 (49.2%)</td><td>3600 (13.1%)</td><td>1634 (5.9%)</td><td>1327 (4.8%)</td><td>7430 (27.0%)</td><td class="harm">286</td><td class="harm">143</td><td class="harm">178</td><td>6358</td><td class="err-extreme">103.0 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td>27560</td><td>9627 (34.9%)</td><td>2717 (9.9%)</td><td>1194 (4.3%)</td><td>1107 (4.0%)</td><td>12915 (46.9%)</td><td class="harm">262</td><td class="harm">275</td><td class="harm">591</td><td>11190</td><td class="err-extreme">107.0 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td>27560</td><td>14945 (54.2%)</td><td>3828 (13.9%)</td><td>1691 (6.1%)</td><td>1217 (4.4%)</td><td>5879 (21.3%)</td><td class="harm">212</td><td class="harm">123</td><td class="harm">147</td><td>5104</td><td class="err-extreme">103.0 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+</tbody></table>
+
+  <h3>Validation — Error Type Counts (Old@1BPM)</h3>
+<table class="error-table">
+<thead><tr><th>Model</th><th>N</th><th>≤1 BPM</th><th>1-2 BPM</th><th>2-3 BPM</th><th>3-5 BPM</th><th>&gt;5 BPM</th><th>SubH</th><th>SupH</th><th>3:2</th><th>Large Err</th><th>Max Err</th><th>Max Error Recording(s)</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td>7420</td><td>2767 (37.3%)</td><td>627 (8.5%)</td><td>247 (3.3%)</td><td>318 (4.3%)</td><td>3461 (46.6%)</td><td class="harm">63</td><td class="harm">38</td><td class="harm">77</td><td>3040</td><td class="err-extreme">108.0 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td>7420</td><td>2914 (39.3%)</td><td>682 (9.2%)</td><td>225 (3.0%)</td><td>249 (3.4%)</td><td>3350 (45.1%)</td><td class="harm">68</td><td class="harm">25</td><td class="harm">99</td><td>2919</td><td class="err-extreme">102.0 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td>7420</td><td>2647 (35.7%)</td><td>614 (8.3%)</td><td>281 (3.8%)</td><td>272 (3.7%)</td><td>3606 (48.6%)</td><td class="harm">93</td><td class="harm">37</td><td class="harm">86</td><td>3135</td><td class="err-extreme">108.0 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td>7420</td><td>2753 (37.1%)</td><td>588 (7.9%)</td><td>270 (3.6%)</td><td>253 (3.4%)</td><td>3556 (47.9%)</td><td class="harm">101</td><td class="harm">28</td><td class="harm">95</td><td>3052</td><td class="err-extreme">107.0 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td>7420</td><td>3036 (40.9%)</td><td>663 (8.9%)</td><td>279 (3.8%)</td><td>265 (3.6%)</td><td>3177 (42.8%)</td><td class="harm">27</td><td class="harm">37</td><td class="harm">98</td><td>2869</td><td class="err-extreme">103.0 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td>7420</td><td>2661 (35.9%)</td><td>585 (7.9%)</td><td>250 (3.4%)</td><td>268 (3.6%)</td><td>3656 (49.3%)</td><td class="harm">133</td><td class="harm">35</td><td class="harm">96</td><td>3095</td><td class="err-extreme">108.0 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td>7420</td><td>2753 (37.1%)</td><td>615 (8.3%)</td><td>257 (3.5%)</td><td>252 (3.4%)</td><td>3543 (47.7%)</td><td class="harm">84</td><td class="harm">23</td><td class="harm">84</td><td>3088</td><td class="err-extreme">110.0 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td>7420</td><td>2980 (40.2%)</td><td>627 (8.5%)</td><td>243 (3.3%)</td><td>243 (3.3%)</td><td>3327 (44.8%)</td><td class="harm">41</td><td class="harm">32</td><td class="harm">108</td><td>2966</td><td class="err-extreme">102.0 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td>7420</td><td>2557 (34.5%)</td><td>600 (8.1%)</td><td>281 (3.8%)</td><td>266 (3.6%)</td><td>3716 (50.1%)</td><td class="harm">96</td><td class="harm">36</td><td class="harm">68</td><td>3246</td><td class="err-extreme">107.0 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+</tbody></table>
+
+</div>
+
+<!-- Error PRISM -->
+<div id="sec_error_prism" class="section">
+  <button class="copy-btn" onclick="copyTable(this)">Copy Tables</button>
+  <h3>Training — Error Type Counts (PRISM)</h3>
+<table class="error-table">
+<thead><tr><th>Model</th><th>N</th><th>≤1 BPM</th><th>1-2 BPM</th><th>2-3 BPM</th><th>3-5 BPM</th><th>&gt;5 BPM</th><th>SubH</th><th>SupH</th><th>3:2</th><th>Large Err</th><th>Max Err</th><th>Max Error Recording(s)</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td>3120</td><td>1253 (40.2%)</td><td>600 (19.2%)</td><td>213 (6.8%)</td><td>174 (5.6%)</td><td>880 (28.2%)</td><td class="harm">20</td><td class="harm">12</td><td class="harm">21</td><td>784</td><td class="err-extreme">92.5 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td>3120</td><td>1024 (32.8%)</td><td>370 (11.9%)</td><td>149 (4.8%)</td><td>126 (4.0%)</td><td>1451 (46.5%)</td><td class="harm">27</td><td class="harm">22</td><td class="harm">50</td><td>1276</td><td class="err-extreme">91.8 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td>3120</td><td>1347 (43.2%)</td><td>617 (19.8%)</td><td>219 (7.0%)</td><td>173 (5.5%)</td><td>764 (24.5%)</td><td class="harm">28</td><td class="harm">13</td><td class="harm">14</td><td>666</td><td class="err-extreme">92.5 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td>3120</td><td>1334 (42.8%)</td><td>517 (16.6%)</td><td>201 (6.4%)</td><td>156 (5.0%)</td><td>912 (29.2%)</td><td class="harm">29</td><td class="harm">17</td><td class="harm">23</td><td>779</td><td class="err-extreme">92.2 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td>3120</td><td>1003 (32.1%)</td><td>428 (13.7%)</td><td>169 (5.4%)</td><td>153 (4.9%)</td><td>1367 (43.8%)</td><td class="harm">21</td><td class="harm">27</td><td class="harm">54</td><td>1220</td><td class="err-extreme">92.6 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td>3120</td><td>1466 (47.0%)</td><td>576 (18.5%)</td><td>194 (6.2%)</td><td>156 (5.0%)</td><td>728 (23.3%)</td><td class="harm">16</td><td class="harm">10</td><td class="harm">15</td><td>652</td><td class="err-extreme">92.6 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td>3120</td><td>1154 (37.0%)</td><td>583 (18.7%)</td><td>247 (7.9%)</td><td>202 (6.5%)</td><td>934 (29.9%)</td><td class="harm">22</td><td class="harm">16</td><td class="harm">24</td><td>827</td><td class="err-extreme">90.7 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td>3120</td><td>1038 (33.3%)</td><td>402 (12.9%)</td><td>153 (4.9%)</td><td>130 (4.2%)</td><td>1397 (44.8%)</td><td class="harm">25</td><td class="harm">28</td><td class="harm">65</td><td>1220</td><td class="err-extreme">92.7 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td>3120</td><td>1214 (38.9%)</td><td>604 (19.4%)</td><td>300 (9.6%)</td><td>212 (6.8%)</td><td>790 (25.3%)</td><td class="harm">17</td><td class="harm">9</td><td class="harm">15</td><td>701</td><td class="err-extreme">90.7 BPM</td><td class="rec-list">MMPD|1; MMPD|10; MMPD|11; MMPD|12; MMPD|13; MMPD|14; MMPD|15; MMPD|16; MMPD|17; MMPD|18; MMPD|19; MMPD|2; MMPD|20; MMPD|21; MMPD|22; MMPD|23; MMPD|24; MMPD|25; MMPD|26; MMPD|3; MMPD|4; MMPD|5; MMPD|6; MMPD|7; MMPD|8; MMPD|9</td></tr>
+</tbody></table>
+
+  <h3>Validation — Error Type Counts (PRISM)</h3>
+<table class="error-table">
+<thead><tr><th>Model</th><th>N</th><th>≤1 BPM</th><th>1-2 BPM</th><th>2-3 BPM</th><th>3-5 BPM</th><th>&gt;5 BPM</th><th>SubH</th><th>SupH</th><th>3:2</th><th>Large Err</th><th>Max Err</th><th>Max Error Recording(s)</th></tr></thead>
+<tbody>
+<tr><td class="model-name">MiUNet/best_hr_model</td><td>840</td><td>278 (33.1%)</td><td>95 (11.3%)</td><td>48 (5.7%)</td><td>41 (4.9%)</td><td>378 (45.0%)</td><td class="harm">10</td><td class="harm">3</td><td class="harm">2</td><td>331</td><td class="err-extreme">78.6 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">MiUNet/best_loss_model</td><td>840</td><td>337 (40.1%)</td><td>67 (8.0%)</td><td>33 (3.9%)</td><td>19 (2.3%)</td><td>384 (45.7%)</td><td class="harm">5</td><td class="harm">4</td><td class="harm">8</td><td>337</td><td class="err-extreme">88.4 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">MiUNet/last_model</td><td>840</td><td>250 (29.8%)</td><td>104 (12.4%)</td><td>42 (5.0%)</td><td>36 (4.3%)</td><td>408 (48.6%)</td><td class="harm">16</td><td class="harm">2</td><td class="harm">7</td><td>343</td><td class="err-extreme">78.7 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_hr_model</td><td>840</td><td>297 (35.4%)</td><td>86 (10.2%)</td><td>36 (4.3%)</td><td>28 (3.3%)</td><td>393 (46.8%)</td><td class="harm">9</td><td class="harm">3</td><td class="harm">11</td><td>341</td><td class="err-extreme">77.3 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/best_loss_model</td><td>840</td><td>327 (38.9%)</td><td>99 (11.8%)</td><td>35 (4.2%)</td><td>27 (3.2%)</td><td>352 (41.9%)</td><td class="harm">2</td><td class="harm">5</td><td class="harm">7</td><td>321</td><td class="err-extreme">84.3 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">b1_6wa_b2_raw_b3_mi__SE/last_model</td><td>840</td><td>262 (31.2%)</td><td>91 (10.8%)</td><td>43 (5.1%)</td><td>32 (3.8%)</td><td>412 (49.0%)</td><td class="harm">12</td><td class="harm">2</td><td class="harm">8</td><td>354</td><td class="err-extreme">80.1 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_hr_model</td><td>840</td><td>257 (30.6%)</td><td>91 (10.8%)</td><td>52 (6.2%)</td><td>46 (5.5%)</td><td>394 (46.9%)</td><td class="harm">5</td><td class="harm">1</td><td class="harm">4</td><td>357</td><td class="err-extreme">85.9 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/best_loss_model</td><td>840</td><td>330 (39.3%)</td><td>82 (9.8%)</td><td>33 (3.9%)</td><td>30 (3.6%)</td><td>365 (43.5%)</td><td class="harm">3</td><td class="harm">5</td><td class="harm">12</td><td>325</td><td class="err-extreme">83.6 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+<tr><td class="model-name">three_branch_mi_adaptive_branch_weight_b1_6wa/last_model</td><td>840</td><td>216 (25.7%)</td><td>103 (12.3%)</td><td>56 (6.7%)</td><td>44 (5.2%)</td><td>421 (50.1%)</td><td class="harm">9</td><td class="harm">3</td><td class="harm">5</td><td>359</td><td class="err-extreme">80.1 BPM</td><td class="rec-list">MMPD|27; MMPD|28; MMPD|29; MMPD|30; MMPD|31; MMPD|32; MMPD|33</td></tr>
+</tbody></table>
+
+</div>
+
+<script>
+const secondaryOptions = {
+  mae: [
+    {value: "mae_window",    label: "Window-Level MAE"},
+    {value: "mae_recording", label: "Recording-Level MAE (summary.txt)"},
+  ],
+  error: [
+    {value: "error_old",   label: "Old@1BPM Protocol Errors"},
+    {value: "error_prism", label: "PRISM Protocol Errors"},
+  ],
+};
+
+function updateView() {
+  const primary = document.getElementById("primary").value;
+  const secSelect = document.getElementById("secondary");
+
+  // Update secondary options
+  const opts = secondaryOptions[primary];
+  const currentSec = secSelect.value;
+  secSelect.innerHTML = "";
+  opts.forEach(o => {
+    const opt = document.createElement("option");
+    opt.value = o.value;
+    opt.textContent = o.label;
+    secSelect.appendChild(opt);
+  });
+
+  // Keep selection if still valid
+  if (opts.some(o => o.value === currentSec)) {
+    secSelect.value = currentSec;
+  }
+
+  // Show/hide sections
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  const activeId = "sec_" + secSelect.value;
+  const el = document.getElementById(activeId);
+  if (el) el.classList.add("active");
+}
+
+function copyTable(btn) {
+  const section = btn.parentElement;
+  const tables = section.querySelectorAll("table");
+  let text = "";
+  tables.forEach((table, idx) => {
+    // Get preceding h3
+    const h3 = table.previousElementSibling;
+    if (h3 && h3.tagName === "H3") text += h3.textContent + "\n";
+
+    const rows = table.querySelectorAll("tr");
+    rows.forEach(row => {
+      const cells = row.querySelectorAll("th, td");
+      const vals = Array.from(cells).map(c => c.textContent.trim());
+      text += vals.join("\t") + "\n";
+    });
+    text += "\n";
+  });
+
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = "Copied!";
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.textContent = "Copy Tables";
+      btn.classList.remove("copied");
+    }, 2000);
+  });
+}
+
+// Initialize
+updateView();
+</script>
+</body>
+</html>
