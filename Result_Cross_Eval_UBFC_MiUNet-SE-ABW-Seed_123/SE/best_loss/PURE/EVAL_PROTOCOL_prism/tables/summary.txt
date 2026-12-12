@@ -1,0 +1,55 @@
+================================================================================
+EVALUATION CONFIGURATION
+================================================================================
+
+Protocol:      PRISM Protocol  (key='prism')
+Checkpoint:    /media/data/rPPG/Code/GitHub/Project_rPPG_Result_2/Result_ABW_B3_SE_UBFC-Trained_SEED-123/b1_6wa_b2_raw_b3_mi__SE/best_loss_model.pt
+Manifest:      /media/data/rPPG/Code/GitHub/Project_rPPG_2.0/Dataset/3_ROI/PURE_RAW/manifest_split.csv
+Window:        10.0s
+Stride:        10.0s
+Aggregation:   window
+FFT nfft:      16384  (None = signal length)
+Bandpass:      0.75-2.5 Hz, order 2
+Note:          protocol-only evaluation (no dual-band harmonic check)
+HR range:      45.0-150.0 BPM (GT max 150.0)
+Hann taper:    False
+G_SNR thresh:  1.7
+
+================================================================================
+SPLIT-WISE SUMMARY
+================================================================================
+
+Split: train
+  N=47
+  Model: HR MAE=2.402 BPM | Pearson=0.658
+  CHROM: HR MAE=0.837 BPM | Pearson=0.635
+
+Split: val
+  N=12
+  Model: HR MAE=5.200 BPM | Pearson=0.645
+  CHROM: HR MAE=0.456 BPM | Pearson=0.706
+
+================================================================================
+EXTENDED METRICS (MAE / RMSE / SD / Acc@5BPM)
+================================================================================
+
+Split: train
+  Model: MAE=2.402  RMSE=5.812  SD=5.292  Acc@5=87.2%
+  CHROM: MAE=0.837  RMSE=2.056  SD=1.878  Acc@5=95.7%
+
+Split: val
+  Model: MAE=5.200  RMSE=9.325  SD=7.740  Acc@5=66.7%
+  CHROM: MAE=0.456  RMSE=0.606  SD=0.399  Acc@5=100.0%
+
+================================================================================
+DATASET + SPLIT SUMMARY
+================================================================================
+
+Dataset=PURE | Split=train | N=47
+  Model: HR MAE=2.402 | Pearson=0.658
+  CHROM: HR MAE=0.837 | Pearson=0.635
+
+Dataset=PURE | Split=val | N=12
+  Model: HR MAE=5.200 | Pearson=0.645
+  CHROM: HR MAE=0.456 | Pearson=0.706
+
