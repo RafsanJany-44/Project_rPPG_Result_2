@@ -1,0 +1,3 @@
+split,Old Approach,PRISM Protocol,rPPG-Toolbox Protocol
+train,1.188,0.841,0.313
+val,0.807,1.716,0.412
