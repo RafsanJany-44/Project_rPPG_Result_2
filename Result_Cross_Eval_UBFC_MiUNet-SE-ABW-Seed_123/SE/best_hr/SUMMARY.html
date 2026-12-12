@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>Cross-eval summary &mdash; SE / best_hr</title>
+<style>
+ body{font-family:Calibri,Arial,sans-serif;color:#1d2733;margin:26px;max-width:980px}
+ h2{color:#12304d;margin:16px 0 6px} h3{color:#1f4e79;margin:18px 0 4px}
+ ul{margin:4px 0 12px;line-height:1.5} code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+ table{border-collapse:collapse;margin:6px 0 16px;font-size:14px}
+ th,td{border:1px solid #b9c0ca;padding:6px 12px;text-align:center}
+ th{background:#1f4e79;color:#fff} th.l,td.l{text-align:left}
+ tr:nth-child(even) td{background:#f2f5f9} td.n{color:#5b6673}
+ .vo{color:#b9770e;font-weight:600} .sk{color:#9c2a2a;font-weight:600}
+ .cap{font-size:12.5px;color:#5b6673;margin:2px 0 14px}
+</style></head><body>
+<h2>Cross-dataset evaluation &mdash; SE &middot; best_hr</h2>
+<h3>Training summary</h3><ul><li><b>UBFC</b>: 33 subjects seen (train), 9 held out (val)</li></ul>
+<h3>Model summary</h3><ul><li><b>Model</b>: SE</li><li><b>Register key</b>: <code>b1_6wa_b2_raw_b3_mi__SE</code></li><li><b>Checkpoint</b>: best_hr &mdash; <code>best_hr_model.pt</code></li><li><b>Parameters</b>: 170,010</li></ul>
+<h3>Model HR MAE (BPM) &mdash; protocols &times; datasets</h3>
+<table><tr><th class="l">Dataset</th><th>Old Approach</th><th>PRISM Protocol</th><th>rPPG-Toolbox Protocol</th><th>N</th></tr><tr><th class='l'>MMPD</th><td>24.45</td><td>18.45</td><td>14.95</td><td class='n'>660</td></tr><tr><th class='l'>PURE</th><td>0.82</td><td>0.83</td><td>0.34</td><td class='n'>59</td></tr><tr><th class='l'>UBFC <span class="vo">(val only)</span></th><td>1.53</td><td>1.36</td><td>1.96</td><td class='n'>9</td></tr></table>
+<p class="cap">Lower is better. "(val only)" = dataset was in training, so only held-out subjects are scored.</p>
+<h3>CHROM HR MAE (BPM) &mdash; classical floor</h3>
+<table><tr><th class="l">Dataset</th><th>Old Approach</th><th>PRISM Protocol</th><th>rPPG-Toolbox Protocol</th><th>N</th></tr><tr><th class='l'>MMPD</th><td>19.99</td><td>16.06</td><td>14.78</td><td class='n'>660</td></tr><tr><th class='l'>PURE</th><td>0.61</td><td>0.76</td><td>0.59</td><td class='n'>59</td></tr><tr><th class='l'>UBFC <span class="vo">(val only)</span></th><td>1.88</td><td>1.41</td><td>2.35</td><td class='n'>9</td></tr></table>
+</body></html>
